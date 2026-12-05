@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Radio Transients Group at TCD</title>
+<meta name="description" content="Pulsars, fast radio bursts and technosignatures, led by Evan F. Keane at Trinity College Dublin, observing with the Irish LOFAR station at Birr.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bgvid" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="assets/stars-poster.jpg">
+    <source src="assets/stars.webm" type="video/webm">
+    <source src="assets/stars.mp4" type="video/mp4">
+  </video>
+</div>
+<script src="assets/bgvid.js" defer></script>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="index.html">The Radio Transients Group at <span>TCD</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="research/index.html">Research</a></li>
+        <li><a href="group/index.html">Group</a></li>
+        <li><a href="observatories/index.html">Observatories</a></li>
+        <li><a href="group/index.html#join">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Discover the Radio Universe</h1>
+        <p class="lead" lang="ga">Aimsigh Iontais na Cruinne Raidió</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="group/index.html#join">Join the group</a>
+          <a class="btn" href="research/index.html">Read the research</a>
+        </div>
+      </div>
+
+      <figure class="plate" data-pulsar>
+        <div class="plate__head">
+          <span class="plate__period">PSR B0329+54, P = 0.7145 s, <span data-speed-out>half speed</span></span>
+        </div>
+        <div class="plate__body">
+          <canvas class="plate__model" role="img" aria-label="Diagram: a rotating neutron star with its dipole magnetic field lines and two radio beams sweeping around the spin axis, modelled on PSR B0329+54."></canvas>
+          <canvas class="plate__trace" role="img" aria-label="Chart: the pulse train an observer on the chosen line of sight records, over the last three seconds."></canvas>
+          <div class="plate__controls">
+            <label for="los">Your line of sight <input id="los" type="range" min="0" max="90" step="1" value="50"> <output id="los-out" for="los">50°</output></label>
+            <div class="plate__speed" role="group" aria-label="Playback">
+              <button class="btn btn--small" type="button" data-realtime aria-pressed="false">Real time</button>            </div>
+          </div>        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section--s" aria-labelledby="index-h">
+    <div class="container">
+      <h2 id="index-h" class="visually-hidden">The site</h2>
+      <ul class="rows">
+        <li>
+          <a class="row" href="research/index.html">
+            <span class="row__title">Research</span>
+            <span class="row__body">
+              <p>Fast radio bursts, pulsar searches, pulsar timing for gravitational waves, and the search for technosignatures.</p>
+              <span class="row__go">Read more</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="observatories/index.html">
+            <span class="row__title">Observatories</span>
+            <span class="row__body">
+              <p>I-LOFAR at Birr, Co. Offaly: one of 14 international stations of the LOFAR telescope.</p>
+              <span class="row__go">The telescopes we use</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="group/index.html">
+            <span class="row__title">Group</span>
+            <span class="row__body">
+              <p>Led by Evan F. Keane, Associate Professor of Radio Astronomy in the School of Physics.</p>
+              <span class="row__go">Who we are</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="join-h">
+    <div class="container band__grid">
+      <h2 id="join-h">Join us as a PhD student or postdoc.</h2>
+      <div class="band__side">
+        <p>Open positions: <span class="fill" data-fill="openings">openings to be announced</span></p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:evan.keane@tcd.ie">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <ul class="footer__links">
+      <li><a href="research/index.html">Research</a></li>
+      <li><a href="group/index.html">Group</a></li>
+      <li><a href="observatories/index.html">Observatories</a></li>
+      <li><a href="https://www.tcd.ie/physics/">TCD School of Physics</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="assets/pulsar.js" defer></script>
+</body>
+</html>
