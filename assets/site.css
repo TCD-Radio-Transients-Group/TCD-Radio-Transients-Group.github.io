@@ -5,8 +5,8 @@
 /* Hallmark · dismissed 23 · the hover fill is one 48px button inside the navy band, not a viewport field */
 /* Hallmark · dismissed 3 · the people grid is portrait frames awaiting photos of current members, placeholders by the user's request */
 /* Hallmark · dismissed F4 · the second hero action is an outline button; the pressed fill marks the real time toggle on the pulsar window */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261207");
+@import url("./base.css?v=20261207");
 
 :root { --nav-h: 72px; --plate-h: min(42dvh, 420px); }
 

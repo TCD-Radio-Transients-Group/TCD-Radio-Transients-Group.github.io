@@ -10,3 +10,8 @@ Monday (or on demand: Actions > Update recent papers > Run workflow) with
 `scripts/update_papers.py`, which needs no API token. Figures are saved to `assets/papers/`.
 
 To include papers led by other members, add them to `AUTHORS` at the top of the script.
+
+## Cache busting
+
+Pages link their CSS and JS with `?v=YYYYMMDD`. After changing any file in `assets/`, bump that number
+in all four HTML files and in the two `@import` lines of `assets/site.css`, so browsers fetch the new copy.
