@@ -31,6 +31,9 @@ N_PAPERS = 5
 # Who counts as "the group": (surname, first initial). A paper is kept when any of its
 # authors matches one of these. Add current members here to widen the deck.
 AUTHORS = [("Keane", "E")]
+# How the names are searched on arXiv: each spelling is tried, so "Evan F. Keane",
+# "Evan Keane", "E. F. Keane" and "E. Keane" are all found.
+SEARCH_NAMES = ["Evan F. Keane", "Evan Keane", "E. F. Keane", "E. Keane", "E Keane"]
 # Only keep papers in these arXiv archives (cuts out same-name authors in other fields).
 CATEGORIES = ("astro-ph",)
 
@@ -56,6 +59,9 @@ def plain(s: str) -> str:
 
 
 def is_group_author(name: str) -> bool:
+    if "," in name:                                   # "Keane, E. F." -> "E. F. Keane"
+        last, first = name.split(",", 1)
+        name = f"{first} {last}"
     parts = plain(name).replace(".", " ").split()
     if not parts:
         return False
@@ -66,7 +72,9 @@ def is_group_author(name: str) -> bool:
 
 
 def search() -> list[dict]:
-    terms = " OR ".join(f"au:{s}_{i}" for s, i in AUTHORS)
+    phrases = [f'au:"{n}"' for n in SEARCH_NAMES]
+    initials = [f"au:{s}_{i}" for s, i in AUTHORS]
+    terms = " OR ".join(phrases + initials)
     q = urllib.parse.urlencode({"search_query": terms, "sortBy": "submittedDate",
                                 "sortOrder": "descending", "max_results": 60})
     feed = ET.fromstring(get(f"https://export.arxiv.org/api/query?{q}"))
