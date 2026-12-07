@@ -214,7 +214,7 @@ def short_authors(names: list[str]) -> str:
 
 
 def clean_abstract(s: str) -> str:
-    s = re.sub(r"\\(?:textit|emph|textbf|mathrm|rm|it)\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\\[a-zA-Z]+\{([^}]*)\}", r"\1", s)
     s = re.sub(r"([\^_])\{([^}]*)\}", r"\1\2", s)
     s = s.replace("~", " ").replace("$", "").replace("\\sim", "~").replace("\\", "")
     return s
