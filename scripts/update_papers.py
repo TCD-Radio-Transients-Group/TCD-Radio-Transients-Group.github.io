@@ -16,6 +16,10 @@ QUERY = 'author:"Keane, E. F." OR author:"Keane, Evan F."'
 ROWS = 5
 
 def fetch():
+    token = os.environ.get("ADS_API_TOKEN", "").strip()
+    if not token:
+        raise SystemExit("ADS_API_TOKEN is not set. Add your SciX API token as a repository secret "
+                         "(Settings > Secrets and variables > Actions > New repository secret).")
     params = urllib.parse.urlencode({
         "q": QUERY,
         "fq": "database:astronomy",
@@ -25,7 +29,7 @@ def fetch():
     })
     req = urllib.request.Request(
         f"https://api.adsabs.harvard.edu/v1/search/query?{params}",
-        headers={"Authorization": f"Bearer {os.environ['ADS_API_TOKEN']}"},
+        headers={"Authorization": f"Bearer {token}"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["response"]["docs"]
