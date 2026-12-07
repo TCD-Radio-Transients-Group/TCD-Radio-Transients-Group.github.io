@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 4 * * 1"   # Mondays 04:17 UTC
   workflow_dispatch:
+  push:                    # rebuild straight away when the deck script changes
+    branches: [main]
+    paths:
+      - scripts/update_papers.py
+      - .github/workflows/papers.yml
 
 permissions:
   contents: write
@@ -29,4 +34,5 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add research/index.html assets/papers
           git diff --cached --quiet || git commit -m "Update recent papers deck from arXiv"
+          git pull --rebase --quiet || true
           git push
